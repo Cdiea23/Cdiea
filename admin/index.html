@@ -1,40 +1,207 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>CDIEA — Admin</title>
-  <link rel="stylesheet" href="./style.css">
+
+  <title>CDIEA — Admin Studio</title>
+
+  <!-- Admin stylesheet -->
+  <link rel="stylesheet" href="/admin/style.css">
+
+  <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
   <main class="shell">
-    <header class="topbar"><div class="brand">CDIEA <span>STUDIO / ADMIN</span></div><button id="logoutBtn" class="button quiet hidden">Log out</button></header>
+
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        CDIEA <span>STUDIO / ADMIN</span>
+      </div>
+
+      <button id="logoutBtn" class="button quiet hidden">
+        Log out
+      </button>
+    </header>
+
+    <!-- Login -->
     <section id="loginPanel" class="login-panel">
-      <p class="eyebrow">PRIVATE WORKSPACE</p><h1>Admin login</h1><p class="muted">Sign in with your private administrator account.</p>
-      <form id="loginForm"><label>Email<input id="email" type="email" autocomplete="username" required placeholder="Admin email"></label><label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Password"></label><button class="button primary" type="submit">Sign in</button><p id="loginMessage" class="message" role="status"></p></form>
+      <p class="eyebrow">PRIVATE WORKSPACE</p>
+
+      <h1>Admin login</h1>
+
+      <p class="muted">
+        Sign in with your private administrator account.
+      </p>
+
+      <form id="loginForm">
+
+        <label>
+          Email
+          <input
+            id="email"
+            type="email"
+            autocomplete="username"
+            required
+            placeholder="Admin email"
+          >
+        </label>
+
+        <label>
+          Password
+          <input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            placeholder="Password"
+          >
+        </label>
+
+        <button class="button primary" type="submit">
+          Sign in
+        </button>
+
+        <p id="loginMessage" class="message" role="status"></p>
+      </form>
     </section>
+
+    <!-- Dashboard -->
     <section id="dashboard" class="hidden">
-      <div class="heading-row"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Portfolio library</h1><p class="muted">Upload and manage the work shown in your portfolio.</p></div><span id="accountLabel" class="account"></span></div>
-      <section class="panel"><h2>Add a portfolio item</h2>
+
+      <div class="heading-row">
+        <div>
+          <p class="eyebrow">CONTENT MANAGEMENT</p>
+          <h1>Portfolio library</h1>
+          <p class="muted">
+            Upload and manage the work shown in your portfolio.
+          </p>
+        </div>
+
+        <span id="accountLabel" class="account"></span>
+      </div>
+
+      <!-- Upload section -->
+      <section class="panel">
+        <h2>Add a portfolio item</h2>
+
         <form id="uploadForm" class="upload-grid">
-          <label>Category<select id="category" required><option value="thumbnail">Thumbnail</option><option value="banner">Banner</option><option value="logo">Logo</option><option value="social-post">Social Posts</option><option value="book-cover">Book Covers</option><option value="packaging">Packaging</option><option value="other">Other</option></select></label>
-          <label>Title<input id="title" maxlength="120" placeholder="Project title"></label>
-          <label class="wide">Caption<input id="caption" maxlength="300" placeholder="Short description"></label>
-          <label>Image file<input id="imageFile" type="file" accept="image/*" required></label>
-          <label>Display size<select id="displaySize"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></label>
-          <label>Position<select id="alignment"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></label>
-          <label>Order<input id="sortOrder" type="number" value="0"></label>
-          <label class="check"><input id="visible" type="checkbox" checked> Visible on portfolio</label>
-          <button class="button primary wide" type="submit">Upload item</button>
+
+          <label>
+            Category
+            <select id="category" required>
+              <option value="thumbnail">Thumbnail</option>
+              <option value="banner">Banner</option>
+              <option value="logo">Logo</option>
+              <option value="social-post">Social Posts</option>
+              <option value="book-cover">Book Covers</option>
+              <option value="packaging">Packaging</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+
+          <label>
+            Title
+            <input
+              id="title"
+              maxlength="120"
+              placeholder="Project title"
+            >
+          </label>
+
+          <label class="wide">
+            Caption
+            <input
+              id="caption"
+              maxlength="300"
+              placeholder="Short description"
+            >
+          </label>
+
+          <label>
+            Image file
+            <input
+              id="imageFile"
+              type="file"
+              accept="image/*"
+              required
+            >
+          </label>
+
+          <label>
+            Display size
+            <select id="displaySize">
+              <option value="small">Small</option>
+              <option value="medium" selected>Medium</option>
+              <option value="large">Large</option>
+            </select>
+          </label>
+
+          <label>
+            Position
+            <select id="alignment">
+              <option value="left">Left</option>
+              <option value="center" selected>Center</option>
+              <option value="right">Right</option>
+            </select>
+          </label>
+
+          <label>
+            Order
+            <input id="sortOrder" type="number" value="0">
+          </label>
+
+          <label class="check">
+            <input id="visible" type="checkbox" checked>
+            Visible on portfolio
+          </label>
+
+          <button class="button primary wide" type="submit">
+            Upload item
+          </button>
+
           <p id="uploadMessage" class="message wide" role="status"></p>
+
         </form>
       </section>
-      <section class="panel"><div class="list-head"><div><h2>Your portfolio items</h2><p class="muted">Edit details, visibility, ordering or remove an item.</p></div><button id="refreshBtn" class="button quiet">Refresh</button></div><div id="items" class="items"><p class="muted">Loading…</p></div></section>
+
+      <!-- Portfolio items -->
+      <section class="panel">
+
+        <div class="list-head">
+          <div>
+            <h2>Your portfolio items</h2>
+            <p class="muted">
+              Edit details, visibility, ordering or remove an item.
+            </p>
+          </div>
+
+          <button id="refreshBtn" class="button quiet">
+            Refresh
+          </button>
+        </div>
+
+        <div id="items" class="items">
+          <p class="muted">Loading…</p>
+        </div>
+
+      </section>
+
     </section>
-    <footer>CDIEA · Private admin area</footer>
+
+    <footer>
+      CDIEA · Private admin area
+    </footer>
+
   </main>
-  <script src="./admin.js"></script>
+
+  <!-- Admin JavaScript -->
+  <script src="/admin/admin.js"></script>
+
 </body>
 </html>
