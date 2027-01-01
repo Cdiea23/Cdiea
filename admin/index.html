@@ -21,8 +21,12 @@
       <h1>Admin login</h1>
       <p class="muted">Sign in with your private administrator account.</p>
       <form id="loginForm">
-        <label>Email<input id="email" type="email" autocomplete="username" required placeholder="Admin email"></label>
-        <label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Password"></label>
+        <label>Email
+          <input id="email" type="email" autocomplete="username" required placeholder="Admin email">
+        </label>
+        <label>Password
+          <input id="password" type="password" autocomplete="current-password" required placeholder="Password">
+        </label>
         <button class="button primary" type="submit">Sign in</button>
         <p id="loginMessage" class="message" role="status"></p>
       </form>
@@ -40,7 +44,9 @@
 
       <section class="panel">
         <h2>Add a portfolio item</h2>
+
         <form id="uploadForm" class="upload-grid">
+
           <label>Category
             <select id="category" required>
               <option value="graphic-design">Graphic Designs</option>
@@ -64,13 +70,37 @@
 
           <label id="imageField" class="wide">Image file(s)
             <input id="imageFile" type="file" accept="image/*" required>
-            <small id="imageHelp" class="hint">Choose one image. Book Cover Designs allow up to 4 images.</small>
+            <small id="imageHelp" class="hint">
+              Choose one image. Book Cover Designs allow up to 4 images.
+            </small>
           </label>
 
           <label id="videoField" class="wide hidden">MP4 video file
             <input id="videoFile" type="file" accept="video/mp4,.mp4">
             <small class="hint">Upload an MP4 video. Maximum 500 MB.</small>
           </label>
+
+          <div class="size-control wide">
+            <div class="size-heading">
+              <div>
+                <h3>Custom project dimensions</h3>
+                <p class="muted">Set the exact display size on your main website.</p>
+              </div>
+              <span class="px-badge">PX CONTROL</span>
+            </div>
+
+            <div class="size-inputs">
+              <label>Width (PX)
+                <input id="widthPx" type="number" min="1" max="5000" step="1" placeholder="e.g. 500">
+              </label>
+
+              <label>Height (PX)
+                <input id="heightPx" type="number" min="1" max="5000" step="1" placeholder="e.g. 650">
+              </label>
+            </div>
+
+            <p class="hint">Leave both empty to use the website's default responsive sizing.</p>
+          </div>
 
           <label>Display size
             <select id="displaySize">
@@ -97,7 +127,10 @@
             Visible on portfolio
           </label>
 
-          <button id="uploadButton" class="button primary wide" type="submit">Upload item</button>
+          <button id="uploadButton" class="button primary wide" type="submit">
+            Upload item
+          </button>
+
           <p id="uploadMessage" class="message wide" role="status"></p>
         </form>
       </section>
@@ -110,6 +143,7 @@
           </div>
           <button id="refreshBtn" class="button quiet" type="button">Refresh</button>
         </div>
+
         <div id="items" class="items">
           <p class="muted">Loading…</p>
         </div>
@@ -120,17 +154,21 @@
   </main>
 
   <!-- EDIT ITEM MODAL -->
+
   <div id="editModal" class="modal hidden">
     <div class="modal-card">
+
       <div class="modal-head">
         <div>
           <p class="eyebrow">PORTFOLIO MANAGEMENT</p>
           <h2>Edit portfolio item</h2>
         </div>
+
         <button id="closeEdit" class="modal-close" type="button">×</button>
       </div>
 
       <form id="editForm" class="upload-grid">
+
         <label>Category
           <select id="editCategory">
             <option value="graphic-design">Graphic Designs</option>
@@ -151,6 +189,28 @@
         <label class="wide">Caption
           <input id="editCaption" maxlength="300">
         </label>
+
+        <div class="size-control wide">
+          <div class="size-heading">
+            <div>
+              <h3>Custom project dimensions</h3>
+              <p class="muted">Change this project's website dimensions.</p>
+            </div>
+            <span class="px-badge">PX CONTROL</span>
+          </div>
+
+          <div class="size-inputs">
+            <label>Width (PX)
+              <input id="editWidthPx" type="number" min="1" max="5000" step="1" placeholder="e.g. 500">
+            </label>
+
+            <label>Height (PX)
+              <input id="editHeightPx" type="number" min="1" max="5000" step="1" placeholder="e.g. 650">
+            </label>
+          </div>
+
+          <p class="hint">Leave both empty to restore default responsive sizing.</p>
+        </div>
 
         <label>Display size
           <select id="editSize">
@@ -179,13 +239,22 @@
 
         <label class="wide">Replace image / video (optional)
           <input id="editFile" type="file" accept="image/*,video/mp4,.mp4">
-          <small class="hint">Leave empty to keep the existing file. For a book gallery, this replaces only the selected image.</small>
+          <small class="hint">
+            Leave empty to keep the existing file. For a book gallery,
+            this replaces only the selected image.
+          </small>
         </label>
 
         <div id="editPreview" class="edit-preview wide"></div>
 
-        <button id="saveEdit" class="button primary wide" type="submit">Save changes</button>
-        <button id="cancelEdit" class="button quiet wide" type="button">Cancel</button>
+        <button id="saveEdit" class="button primary wide" type="submit">
+          Save changes
+        </button>
+
+        <button id="cancelEdit" class="button quiet wide" type="button">
+          Cancel
+        </button>
+
         <p id="editMessage" class="message wide" role="status"></p>
       </form>
     </div>
