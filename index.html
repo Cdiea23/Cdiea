@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" data-theme="blue">
 <head>
@@ -45,6 +46,13 @@ html[data-theme="sunset"]{
 --buttonText:#2a100d;--header:rgba(23,13,13,.88);
 --glow:rgba(255,115,80,.16);color-scheme:dark
 }
+html[data-theme="obsidian"]{
+--bg:#090909;--panel:#141414;--panel2:#202020;
+--cyan:#d5d5d5;--blue:#929292;--white:#f5f5f5;
+--muted:#a1a1a1;--line:rgba(220,220,220,.15);
+--buttonText:#101010;--header:rgba(9,9,9,.91);
+--glow:rgba(210,210,210,.07);color-scheme:dark
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
@@ -77,56 +85,46 @@ font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em
 }
 .nav a:hover{color:var(--cyan)}
 
-/* THEME PICKER */
+/* PREMIUM PRESET THEME PICKER */
 .theme-picker{position:relative;z-index:1100}
 .theme-trigger{
-padding:9px 14px;border:1px solid var(--line);border-radius:999px;
+padding:10px 15px;border:1px solid var(--line);border-radius:999px;
 background:var(--panel);color:var(--white);font:10px 'DM Mono';
-letter-spacing:.08em;cursor:pointer;transition:.2s
+letter-spacing:.1em;cursor:pointer;transition:.25s
 }
 .theme-trigger:hover{border-color:var(--cyan);color:var(--cyan)}
 .theme-popup{
-position:absolute;right:0;top:calc(100% + 12px);width:220px;
-padding:15px;border:1px solid var(--line);border-radius:16px;
-background:var(--panel);box-shadow:0 15px 45px #0008;
-opacity:0;visibility:hidden;transform:translateY(8px);
-transition:.2s
+position:absolute;right:0;top:calc(100% + 12px);width:245px;
+padding:17px;border:1px solid var(--line);border-radius:17px;
+background:var(--panel);box-shadow:0 20px 60px #0009;
+opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s
 }
-.theme-popup.open{opacity:1;visibility:visible;transform:none}
+.theme-popup.open{opacity:1;visibility:visible;transform:translateY(0)}
 .theme-popup-title{
-font:10px 'DM Mono';letter-spacing:.12em;color:var(--cyan);
-text-transform:uppercase;margin-bottom:12px
+font:10px 'DM Mono';letter-spacing:.14em;color:var(--muted);
+text-transform:uppercase;margin-bottom:14px
 }
-.color-wheel{
-width:150px;height:150px;margin:0 auto 12px;border-radius:50%;
-position:relative;cursor:crosshair;touch-action:none;
-background:conic-gradient(
-#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000
-);
-box-shadow:0 0 22px var(--glow)
+.theme-options{display:grid;gap:7px}
+.theme-option{
+width:100%;display:flex;align-items:center;gap:11px;padding:10px;
+border:1px solid var(--line);border-radius:10px;
+background:var(--bg);color:var(--white);text-align:left;
+font:11px 'DM Sans';cursor:pointer;transition:.2s
 }
-.color-wheel:before{
-content:"";position:absolute;inset:22px;border-radius:50%;
-background:var(--panel);pointer-events:none
+.theme-option:hover{border-color:var(--cyan);transform:translateX(3px)}
+.theme-option.selected{border-color:var(--cyan);background:var(--panel2)}
+.theme-dot{
+width:17px;height:17px;flex-shrink:0;border-radius:50%;
+border:1px solid #ffffff40
 }
-.wheel-pointer{
-position:absolute;width:14px;height:14px;border:2px solid white;
-border-radius:50%;background:var(--cyan);
-left:50%;top:50%;transform:translate(-50%,-50%);
-box-shadow:0 0 0 2px #0008;pointer-events:none
+.theme-option span:last-child{flex:1}
+.theme-option small{
+font:8px 'DM Mono';color:var(--muted);letter-spacing:.05em
 }
-.theme-preview{
-height:30px;border:1px solid var(--line);border-radius:8px;
-margin:10px 0;background:var(--cyan)
+.theme-help{
+margin-top:13px;padding-top:11px;border-top:1px solid var(--line);
+color:var(--muted);font:9px 'DM Mono';text-align:center
 }
-.theme-actions{display:flex;gap:8px}
-.theme-actions button{
-flex:1;padding:9px 5px;border:1px solid var(--line);
-border-radius:9px;background:var(--panel2);color:var(--white);
-font:9px 'DM Mono';cursor:pointer
-}
-.theme-actions button:hover{border-color:var(--cyan);color:var(--cyan)}
-.theme-help{text-align:center;color:var(--muted);font:9px 'DM Mono';margin-top:10px}
 
 /* HERO */
 .hero{
@@ -402,7 +400,6 @@ gap:14px;align-items:start;min-height:0;background:none;border:0;overflow:visibl
 .video-project{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .video-project video{display:block;width:100%;height:auto;max-height:560px;background:#000}
 .video-project .uploaded-meta{padding:12px 14px 14px}
-.video-empty{color:var(--muted);font:10px 'DM Mono';grid-column:1/-1}
 
 /* CATEGORY SIZE */
 .uploaded-project{grid-column:span 1;justify-self:stretch}
@@ -524,7 +521,7 @@ body,body *{cursor:none!important}
 .nav{gap:10px;font-size:9px}
 .nav a:nth-child(2){display:none}
 .theme-trigger{padding:8px 10px;font-size:9px}
-.theme-popup{right:0}
+.theme-popup{right:0;width:min(245px,88vw)}
 .hero{grid-template-columns:1fr;padding:54px 0 35px;gap:5px}
 .hero-art{height:290px}
 .orb{width:225px;height:225px}
@@ -589,18 +586,32 @@ body,body *{cursor:none!important}
 </nav>
 
 <div class="theme-picker">
-<button class="theme-trigger" id="themeTrigger" type="button" aria-expanded="false">THEME <span>✳</span></button>
+<button class="theme-trigger" id="themeTrigger" type="button" aria-expanded="false">
+THEME <span>✳</span>
+</button>
 <div class="theme-popup" id="themePopup">
-<div class="theme-popup-title">Choose your colour</div>
-<div class="color-wheel" id="colorWheel" role="slider" aria-label="Choose theme hue" aria-valuemin="0" aria-valuemax="360" tabindex="0">
-<div class="wheel-pointer" id="wheelPointer"></div>
+<div class="theme-popup-title">Select your atmosphere</div>
+<div class="theme-options">
+<button class="theme-option" data-theme-choice="blue" type="button">
+<i class="theme-dot" style="background:linear-gradient(135deg,#21c8ff,#0879ff)"></i><span>Midnight Blue</span><small>01</small>
+</button>
+<button class="theme-option" data-theme-choice="light" type="button">
+<i class="theme-dot" style="background:linear-gradient(135deg,#fff,#b9cddd)"></i><span>Ivory Light</span><small>02</small>
+</button>
+<button class="theme-option" data-theme-choice="purple" type="button">
+<i class="theme-dot" style="background:linear-gradient(135deg,#c39aff,#8055df)"></i><span>Violet Studio</span><small>03</small>
+</button>
+<button class="theme-option" data-theme-choice="emerald" type="button">
+<i class="theme-dot" style="background:linear-gradient(135deg,#55e0b0,#159b78)"></i><span>Emerald</span><small>04</small>
+</button>
+<button class="theme-option" data-theme-choice="sunset" type="button">
+<i class="theme-dot" style="background:linear-gradient(135deg,#ffb17d,#e36b55)"></i><span>Sunset</span><small>05</small>
+</button>
+<button class="theme-option" data-theme-choice="obsidian" type="button">
+<i class="theme-dot" style="background:linear-gradient(135deg,#eeeeee,#444444)"></i><span>Obsidian Luxury</span><small>06</small>
+</button>
 </div>
-<div class="theme-preview" id="themePreview"></div>
-<div class="theme-actions">
-<button type="button" id="resetTheme">RESET BLUE</button>
-<button type="button" id="closeTheme">DONE</button>
-</div>
-<div class="theme-help">Drag the wheel to change the theme</div>
+<div class="theme-help">CDIEA — PERSONALIZE YOUR EXPERIENCE</div>
 </div>
 </div>
 </header>
@@ -784,128 +795,138 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(done,420),{once:true
 setTimeout(done,1200);
 })();
 
-/* THEME AND CUSTOM COLOUR WHEEL */
+/* CDIEA PREMIUM PRESET THEME SYSTEM */
 (()=>{
 const root=document.documentElement;
 const trigger=document.getElementById('themeTrigger');
 const popup=document.getElementById('themePopup');
-const wheel=document.getElementById('colorWheel');
-const pointer=document.getElementById('wheelPointer');
-const preview=document.getElementById('themePreview');
-const reset=document.getElementById('resetTheme');
-const close=document.getElementById('closeTheme');
-let hue=195;
-let dragging=false;
+const options=document.querySelectorAll('[data-theme-choice]');
 
 const themes={
-blue:{bg:'#050a10',panel:'#0a1520',panel2:'#0d2435',cyan:'#21c8ff',blue:'#0879ff',white:'#eef8ff',muted:'#91a8b8',line:'rgba(104,204,255,.18)',buttonText:'#00121d',header:'rgba(5,10,16,.86)',glow:'rgba(0,145,255,.16)'},
-light:{bg:'#f3f7fb',panel:'#fff',panel2:'#e7f0f7',cyan:'#087eae',blue:'#1769c2',white:'#102536',muted:'#587083',line:'rgba(25,91,130,.2)',buttonText:'#fff',header:'rgba(243,247,251,.88)',glow:'rgba(20,125,190,.10)'},
-purple:{bg:'#0d0915',panel:'#171126',panel2:'#241936',cyan:'#c39aff',blue:'#8055df',white:'#f5efff',muted:'#b2a2c9',line:'rgba(195,154,255,.2)',buttonText:'#160c25',header:'rgba(13,9,21,.88)',glow:'rgba(145,90,255,.18)'},
-emerald:{bg:'#06120f',panel:'#0b1d18',panel2:'#102c23',cyan:'#55e0b0',blue:'#159b78',white:'#eafff7',muted:'#9bbeb1',line:'rgba(85,224,176,.2)',buttonText:'#062018',header:'rgba(6,18,15,.88)',glow:'rgba(35,210,150,.15)'},
-sunset:{bg:'#170d0d',panel:'#241515',panel2:'#35201d',cyan:'#ffb17d',blue:'#e36b55',white:'#fff2e9',muted:'#c8a79a',line:'rgba(255,177,125,.2)',buttonText:'#2a100d',header:'rgba(23,13,13,.88)',glow:'rgba(255,115,80,.16)'}
+blue:{
+bg:'#050a10',panel:'#0a1520',panel2:'#0d2435',
+cyan:'#21c8ff',blue:'#0879ff',white:'#eef8ff',
+muted:'#91a8b8',line:'rgba(104,204,255,.18)',
+buttonText:'#00121d',header:'rgba(5,10,16,.86)',
+glow:'rgba(0,145,255,.16)'
+},
+light:{
+bg:'#f3f7fb',panel:'#fff',panel2:'#e7f0f7',
+cyan:'#087eae',blue:'#1769c2',white:'#102536',
+muted:'#587083',line:'rgba(25,91,130,.2)',
+buttonText:'#fff',header:'rgba(243,247,251,.88)',
+glow:'rgba(20,125,190,.10)'
+},
+purple:{
+bg:'#0d0915',panel:'#171126',panel2:'#241936',
+cyan:'#c39aff',blue:'#8055df',white:'#f5efff',
+muted:'#b2a2c9',line:'rgba(195,154,255,.2)',
+buttonText:'#160c25',header:'rgba(13,9,21,.88)',
+glow:'rgba(145,90,255,.18)'
+},
+emerald:{
+bg:'#06120f',panel:'#0b1d18',panel2:'#102c23',
+cyan:'#55e0b0',blue:'#159b78',white:'#eafff7',
+muted:'#9bbeb1',line:'rgba(85,224,176,.2)',
+buttonText:'#062018',header:'rgba(6,18,15,.88)',
+glow:'rgba(35,210,150,.15)'
+},
+sunset:{
+bg:'#170d0d',panel:'#241515',panel2:'#35201d',
+cyan:'#ffb17d',blue:'#e36b55',white:'#fff2e9',
+muted:'#c8a79a',line:'rgba(255,177,125,.2)',
+buttonText:'#2a100d',header:'rgba(23,13,13,.88)',
+glow:'rgba(255,115,80,.16)'
+},
+obsidian:{
+bg:'#090909',panel:'#141414',panel2:'#202020',
+cyan:'#d5d5d5',blue:'#929292',white:'#f5f5f5',
+muted:'#a1a1a1',line:'rgba(220,220,220,.15)',
+buttonText:'#101010',header:'rgba(9,9,9,.91)',
+glow:'rgba(210,210,210,.07)'
+}
 };
 
-function setVariables(obj){
-Object.entries(obj).forEach(([key,value])=>root.style.setProperty('--'+key,value));
-}
-function applyPreset(name){
-root.dataset.theme=name;
-root.style.removeProperty('--bg');
-Object.keys(themes[name]).forEach(key=>root.style.removeProperty('--'+key));
-setVariables(themes[name]);
-preview.style.background=themes[name].cyan;
-try{localStorage.setItem('cdiea-theme',name);localStorage.removeItem('cdiea-custom-theme')}catch(e){}
-updateMeta();
-}
 function updateMeta(){
 const meta=document.querySelector('meta[name="theme-color"]');
-if(meta)meta.content=getComputedStyle(root).getPropertyValue('--bg').trim();
+if(meta){
+meta.content=getComputedStyle(root).getPropertyValue('--bg').trim();
 }
-function applyCustom(h){
-hue=h;
-root.dataset.theme='custom';
-const accent=`hsl(${hue} 95% 58%)`;
-const deep=`hsl(${hue} 80% 35%)`;
-const dark=`hsl(${hue} 55% 7%)`;
-const panel=`hsl(${hue} 48% 11%)`;
-const panel2=`hsl(${hue} 48% 16%)`;
-const line=`hsla(${hue},85%,65%,.20)`;
-const glow=`hsla(${hue},95%,55%,.16)`;
-setVariables({
-bg:dark,panel,panel2,cyan:accent,blue:deep,
-white:'#eef8ff',muted:'#a1b6c8',line,
-buttonText:'#00121d',header:`hsla(${hue},55%,7%,.88)`,glow
+}
+
+function applyTheme(name){
+if(!themes[name])return;
+
+root.dataset.theme=name;
+
+Object.keys(themes[name]).forEach(key=>{
+root.style.removeProperty('--'+key);
+root.style.setProperty('--'+key,themes[name][key]);
 });
-preview.style.background=accent;
-const rad=64;
-const angle=(hue-195)*Math.PI/180;
-pointer.style.left=(50+Math.cos(angle)*rad/150*100)+'%';
-pointer.style.top=(50+Math.sin(angle)*rad/150*100)+'%';
-wheel.setAttribute('aria-valuenow',Math.round(hue));
+
+options.forEach(option=>{
+const active=option.dataset.themeChoice===name;
+option.classList.toggle('selected',active);
+
+if(active){
+option.setAttribute('aria-current','true');
+}else{
+option.removeAttribute('aria-current');
+}
+});
+
 try{
-localStorage.setItem('cdiea-theme','custom');
-localStorage.setItem('cdiea-custom-theme',JSON.stringify({hue}));
-}catch(e){}
+localStorage.setItem('cdiea-theme',name);
+localStorage.removeItem('cdiea-custom-theme');
+}catch(error){}
+
 updateMeta();
 }
-function pick(event){
-const rect=wheel.getBoundingClientRect();
-const x=event.clientX-rect.left-rect.width/2;
-const y=event.clientY-rect.top-rect.height/2;
-let angle=Math.atan2(y,x)*180/Math.PI;
-if(angle<0)angle+=360;
-applyCustom(angle);
-}
+
 function openPopup(){
 popup.classList.add('open');
 trigger.setAttribute('aria-expanded','true');
 }
+
 function closePopup(){
 popup.classList.remove('open');
 trigger.setAttribute('aria-expanded','false');
 }
+
 trigger.addEventListener('click',()=>{
-popup.classList.contains('open')?closePopup():openPopup();
+if(popup.classList.contains('open')){
+closePopup();
+}else{
+openPopup();
+}
 });
-close.addEventListener('click',closePopup);
-reset.addEventListener('click',()=>{
-hue=195;
-applyPreset('blue');
-pointer.style.left='50%';
-pointer.style.top='50%';
+
+options.forEach(option=>{
+option.addEventListener('click',()=>{
+applyTheme(option.dataset.themeChoice);
+closePopup();
 });
-wheel.addEventListener('pointerdown',event=>{
-dragging=true;
-wheel.setPointerCapture(event.pointerId);
-pick(event);
 });
-wheel.addEventListener('pointermove',event=>{
-if(dragging)pick(event);
-});
-wheel.addEventListener('pointerup',()=>dragging=false);
-wheel.addEventListener('pointercancel',()=>dragging=false);
-wheel.addEventListener('keydown',event=>{
-if(event.key==='ArrowRight'||event.key==='ArrowUp'){event.preventDefault();applyCustom((hue+5)%360)}
-if(event.key==='ArrowLeft'||event.key==='ArrowDown'){event.preventDefault();applyCustom((hue+355)%360)}
-});
+
 document.addEventListener('click',event=>{
-if(!event.target.closest('.theme-picker'))closePopup();
+if(!event.target.closest('.theme-picker')){
+closePopup();
+}
 });
+
 document.addEventListener('keydown',event=>{
 if(event.key==='Escape')closePopup();
 });
 
+let saved='blue';
+
 try{
-const saved=localStorage.getItem('cdiea-theme');
-if(saved==='custom'){
-const custom=JSON.parse(localStorage.getItem('cdiea-custom-theme')||'{}');
-applyCustom(Number.isFinite(custom.hue)?custom.hue:195);
-}else if(themes[saved]){
-applyPreset(saved);
-}else{
-applyPreset('blue');
-}
-}catch(e){applyPreset('blue')}
+saved=localStorage.getItem('cdiea-theme')||'blue';
+}catch(error){}
+
+if(!themes[saved])saved='blue';
+
+applyTheme(saved);
 })();
 
 /* SCROLL AND REVEAL */
