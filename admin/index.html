@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,7 +30,11 @@
 
     <section id="dashboard" class="hidden">
       <div class="heading-row">
-        <div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Portfolio library</h1><p class="muted">Upload and manage the work shown in your portfolio.</p></div>
+        <div>
+          <p class="eyebrow">CONTENT MANAGEMENT</p>
+          <h1>Portfolio library</h1>
+          <p class="muted">Upload and manage the work shown in your portfolio.</p>
+        </div>
         <span id="accountLabel" class="account"></span>
       </div>
 
@@ -48,32 +53,144 @@
               <option value="edited-video">Edited Videos (MP4)</option>
             </select>
           </label>
-          <label>Title<input id="title" maxlength="120" placeholder="Project title"></label>
-          <label class="wide">Caption<input id="caption" maxlength="300" placeholder="Short description"></label>
+
+          <label>Title
+            <input id="title" maxlength="120" placeholder="Project title">
+          </label>
+
+          <label class="wide">Caption
+            <input id="caption" maxlength="300" placeholder="Short description">
+          </label>
+
           <label id="imageField" class="wide">Image file(s)
             <input id="imageFile" type="file" accept="image/*" required>
-            <small id="imageHelp" class="hint">Choose one image. Book Cover Designs allow up to 4 images; the first image is the cover.</small>
+            <small id="imageHelp" class="hint">Choose one image. Book Cover Designs allow up to 4 images.</small>
           </label>
+
           <label id="videoField" class="wide hidden">MP4 video file
             <input id="videoFile" type="file" accept="video/mp4,.mp4">
-            <small class="hint">Upload an MP4 video. Recommended maximum: 500 MB.</small>
+            <small class="hint">Upload an MP4 video. Maximum 500 MB.</small>
           </label>
-          <label>Display size<select id="displaySize"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></label>
-          <label>Position<select id="alignment"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></label>
-          <label>Order<input id="sortOrder" type="number" value="0"></label>
-          <label class="check"><input id="visible" type="checkbox" checked>Visible on portfolio</label>
+
+          <label>Display size
+            <select id="displaySize">
+              <option value="small">Small</option>
+              <option value="medium" selected>Medium</option>
+              <option value="large">Large</option>
+            </select>
+          </label>
+
+          <label>Position
+            <select id="alignment">
+              <option value="left">Left</option>
+              <option value="center" selected>Center</option>
+              <option value="right">Right</option>
+            </select>
+          </label>
+
+          <label>Order
+            <input id="sortOrder" type="number" value="0">
+          </label>
+
+          <label class="check">
+            <input id="visible" type="checkbox" checked>
+            Visible on portfolio
+          </label>
+
           <button id="uploadButton" class="button primary wide" type="submit">Upload item</button>
           <p id="uploadMessage" class="message wide" role="status"></p>
         </form>
       </section>
 
       <section class="panel">
-        <div class="list-head"><div><h2>Your portfolio items</h2><p class="muted">Edit details, visibility, ordering or remove an item.</p></div><button id="refreshBtn" class="button quiet" type="button">Refresh</button></div>
-        <div id="items" class="items"><p class="muted">Loading…</p></div>
+        <div class="list-head">
+          <div>
+            <h2>Your portfolio items</h2>
+            <p class="muted">Click any item to edit all its settings.</p>
+          </div>
+          <button id="refreshBtn" class="button quiet" type="button">Refresh</button>
+        </div>
+        <div id="items" class="items">
+          <p class="muted">Loading…</p>
+        </div>
       </section>
     </section>
+
     <footer>CDIEA · Private admin area</footer>
   </main>
+
+  <!-- EDIT ITEM MODAL -->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">PORTFOLIO MANAGEMENT</p>
+          <h2>Edit portfolio item</h2>
+        </div>
+        <button id="closeEdit" class="modal-close" type="button">×</button>
+      </div>
+
+      <form id="editForm" class="upload-grid">
+        <label>Category
+          <select id="editCategory">
+            <option value="graphic-design">Graphic Designs</option>
+            <option value="banner">Banner Designs</option>
+            <option value="social-post">Social Posts</option>
+            <option value="thumbnail">Thumbnail Designs</option>
+            <option value="logo">Logo Designs</option>
+            <option value="book-cover">Book Cover Designs</option>
+            <option value="packaging">Packaging Designs</option>
+            <option value="edited-video">Edited Videos</option>
+          </select>
+        </label>
+
+        <label>Title
+          <input id="editTitle" maxlength="120">
+        </label>
+
+        <label class="wide">Caption
+          <input id="editCaption" maxlength="300">
+        </label>
+
+        <label>Display size
+          <select id="editSize">
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+          </select>
+        </label>
+
+        <label>Position
+          <select id="editAlignment">
+            <option value="left">Left</option>
+            <option value="center">Center</option>
+            <option value="right">Right</option>
+          </select>
+        </label>
+
+        <label>Display order
+          <input id="editOrder" type="number">
+        </label>
+
+        <label class="check">
+          <input id="editVisible" type="checkbox">
+          Visible on portfolio
+        </label>
+
+        <label class="wide">Replace image / video (optional)
+          <input id="editFile" type="file" accept="image/*,video/mp4,.mp4">
+          <small class="hint">Leave empty to keep the existing file. For a book gallery, this replaces only the selected image.</small>
+        </label>
+
+        <div id="editPreview" class="edit-preview wide"></div>
+
+        <button id="saveEdit" class="button primary wide" type="submit">Save changes</button>
+        <button id="cancelEdit" class="button quiet wide" type="button">Cancel</button>
+        <p id="editMessage" class="message wide" role="status"></p>
+      </form>
+    </div>
+  </div>
+
   <script src="/admin/admin.js"></script>
 </body>
 </html>
