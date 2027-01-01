@@ -1,4 +1,3 @@
-
 const express = require('express');
 const path = require('path');
 
@@ -8,21 +7,33 @@ const publicDir = __dirname;
 
 app.disable('x-powered-by');
 
-// Admin dashboard route
-app.get('/admin', (_req, res) => {
-  res.sendFile(path.join(publicDir, 'admin', 'index.html'));
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
 });
-
-// Static files
-app.use(express.static(publicDir, {
-  extensions: ['html'],
-  maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0
-}));
 
 // Health check
 app.get('/health', (_req, res) => {
   res.status(200).send('CDIEA portfolio is running');
 });
+
+// Admin dashboard
+app.get('/admin', (_req, res) => {
+  res.sendFile(path.join(publicDir, 'admin', 'index.html'));
+});
+
+app.get('/admin/', (_req, res) => {
+  res.sendFile(path.join(publicDir, 'admin', 'index.html'));
+});
+
+// Static website files
+app.use(express.static(publicDir, {
+  extensions: ['html'],
+  maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0
+}));
 
 // Main website fallback
 app.get('*', (_req, res) => {
