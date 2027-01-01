@@ -295,7 +295,6 @@ $('uploadForm').addEventListener('submit', async event => {
 
     if (error) throw error;
 
-    // Reset fields but retain selected category.
     $('uploadForm').reset();
     $('category').value = category;
     $('visible').checked = true;
@@ -475,11 +474,17 @@ async function loadItems() {
       })
     );
 
+    // FIX: Clicking an action button must not open the editor.
+    actions.addEventListener('click', event => {
+      event.stopPropagation();
+    });
+
     card.append(actions);
 
     card.addEventListener('click', () => openEditor(item, group));
     card.addEventListener('keydown', event => {
       if (event.target !== card) return;
+
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         openEditor(item, group);
@@ -544,7 +549,10 @@ $('editModal').addEventListener('click', event => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !$('editModal').classList.contains('hidden')) {
+  if (
+    event.key === 'Escape' &&
+    !$('editModal').classList.contains('hidden')
+  ) {
     closeEditor();
   }
 });
@@ -601,32 +609,39 @@ $('editForm').addEventListener('submit', async event => {
 
       await uploadStorage(bucket, path, file);
       newUpload = { bucket, path };
-
-      if (isVideo) {
-        changes.video_path = path;
-      } else {
-        changes.image_path = path;
-      }
     }
 
-    const ids = group.map(row => row.id);
+    const commonChanges = { ...changes };
+    delete commonChanges.image_path;
+    delete commonChanges.video_path;
 
     const { error } = await client
       .from('portfolio_items')
-      .update(changes)
-      .in('id', ids);
+      .update(commonChanges)
+      .in('id', group.map(row => row.id));
 
     if (error) throw error;
 
     if (newUpload) {
+      const pathChange = isVideo
+        ? { video_path: newUpload.path }
+        : { image_path: newUpload.path };
+
+      const { error: fileUpdateError } = await client
+        .from('portfolio_items')
+        .update(pathChange)
+        .eq('id', item.id);
+
+      if (fileUpdateError) throw fileUpdateError;
+
       const oldPath = isVideo ? item.video_path : item.image_path;
+
       await removeStorage(
         isVideo ? VIDEO_BUCKET : IMAGE_BUCKET,
         [oldPath]
       );
     }
 
-    message('editMessage', 'Changes saved successfully.');
     await loadItems();
     closeEditor();
 
@@ -635,7 +650,11 @@ $('editForm').addEventListener('submit', async event => {
       await removeStorage(newUpload.bucket, [newUpload.path]);
     }
 
-    message('editMessage', error.message || 'Could not save changes.', true);
+    message(
+      'editMessage',
+      error.message || 'Could not save changes.',
+      true
+    );
 
   } finally {
     button.disabled = false;
