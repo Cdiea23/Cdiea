@@ -724,11 +724,8 @@ THEME <span>✳</span>
 <div class="contact-card">
 <span class="contact-card-label">Start a conversation</span>
 
-<form class="contact-form" id="contactForm" action="https://formsubmit.co/work.cdiea@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="New message from the CDIEA website">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<form class="contact-form" id="contactForm">
+<input class="honey" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
 <div class="field">
 <label for="cfName">Name</label>
@@ -744,7 +741,7 @@ THEME <span>✳</span>
 
 <div class="field wide">
 <label for="cfSubject">Subject (optional)</label>
-<input id="cfSubject" type="text" name="subject" maxlength="150">
+<input id="cfSubject" type="text" name="title" maxlength="150">
 </div>
 
 <div class="field wide">
@@ -785,7 +782,12 @@ THEME <span>✳</span>
 </div>
 </div>
 
+<!-- EmailJS library -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<!-- Supabase library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 /* PAGE LOADER */
 (()=>{
@@ -1053,17 +1055,27 @@ document.execCommand('copy');temp.remove();
 status.textContent='EMAIL COPIED — READY TO PASTE';
 });
 
-/* CONTACT FORM — DIRECT FORMSUBMIT */
+/* CONTACT FORM — EMAILJS */
+(()=>{
 const form=document.getElementById('contactForm');
 const formStatus=document.getElementById('formStatus');
 const submitButton=form.querySelector('.form-submit');
 const requiredFields=[...form.querySelectorAll('[required]')];
+
+const EMAILJS_SERVICE_ID='service_abc1234';
+const EMAILJS_TEMPLATE_ID='template_x9hodrj';
+const EMAILJS_PUBLIC_KEY='o0oi4IKwaSTrQJzA8';
 
 const errors={
 name:'Please enter your name.',
 email:'Please enter your email address.',
 message:'Please write a message.'
 };
+
+/* Initialize EmailJS */
+emailjs.init({
+publicKey:EMAILJS_PUBLIC_KEY
+});
 
 form.noValidate=true;
 
@@ -1103,33 +1115,57 @@ validateContactField(field);
 });
 });
 
-form.addEventListener('submit',event=>{
+form.addEventListener('submit',async event=>{
+event.preventDefault();
+
 formStatus.classList.remove('error');
 formStatus.textContent='';
 
 const invalidFields=requiredFields.filter(field=>!validateContactField(field));
 
 if(invalidFields.length){
-event.preventDefault();
 invalidFields[0].focus();
 return;
 }
 
-const honeyField=form.querySelector('[name="_honey"]');
+const honeyField=form.querySelector('[name="website"]');
 
 if(honeyField && honeyField.value.trim()){
-event.preventDefault();
 return;
 }
 
-/*
-  No preventDefault here.
-  The browser submits the form directly to FormSubmit.
-*/
 submitButton.disabled=true;
 submitButton.textContent='Sending…';
 formStatus.textContent='Sending your message…';
+
+try{
+await emailjs.sendForm(
+EMAILJS_SERVICE_ID,
+EMAILJS_TEMPLATE_ID,
+form
+);
+
+form.reset();
+requiredFields.forEach(field=>{
+field.removeAttribute('aria-invalid');
+const errorElement=document.getElementById(field.id+'Error');
+if(errorElement)errorElement.textContent='';
 });
+
+formStatus.textContent='Message sent successfully! Thank you for contacting CDIEA.';
+formStatus.classList.remove('error');
+
+}catch(error){
+console.error('CDIEA EmailJS error:',error);
+formStatus.textContent='Message could not be sent. Please try again or email me directly.';
+formStatus.classList.add('error');
+
+}finally{
+submitButton.disabled=false;
+submitButton.textContent='Send message';
+}
+});
+})();
 
 /* PORTFOLIO CONTENT FROM SUPABASE */
 (async function loadAdminPortfolio(){
